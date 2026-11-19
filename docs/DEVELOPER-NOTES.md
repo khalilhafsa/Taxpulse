@@ -1,4 +1,4 @@
-# CLAUDE.md – guidance for Claude Code
+# Developer notes
 
 TaxPulse: multi-agent app for German tax advisors. Read `docs/SPEC.md` first; it is the source of truth for scope, agents, data model and roadmap.
 

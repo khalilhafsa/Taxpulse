@@ -1,6 +1,6 @@
 # TaxPulse – historique complet du projet
 
-Ce document réunit tout ce qui a été fait dans la discussion de construction de TaxPulse, pour le projet claude.ai « TaxPulse ».
+Ce document réunit tout ce qui a été fait pendant la construction de TaxPulse.
 
 ## Les 10 étapes
 1–7. Construction de l'application : profils clients sourcés, analyse des règles, pré-filtre + Matcher, alertes avec preuves, notes d'impact, emails, tableau de bord (Overview, Matrix, Who to call first), animation des agents en petits personnages qui se passent le relais.

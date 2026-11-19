@@ -7,5 +7,5 @@ netstat -ano | findstr ":8000" | findstr "LISTENING" >> %LOG% 2>&1
 echo ==== start-up test ==== >> %LOG%
 .venv\Scripts\python diagnose_start.py >> %LOG% 2>&1
 echo.
-echo Done. Close this window and tell Claude: diagnose ok
+echo Done. Diagnosis saved, you can close this window.
 pause
