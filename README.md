@@ -11,7 +11,7 @@
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-TypeScript-61DAFB?logo=react&logoColor=black)
-![Claude](https://img.shields.io/badge/Claude-Sonnet_%2B_Haiku-D97757)
+![LLM](https://img.shields.io/badge/LLM-agents-D97757)
 ![CrewAI](https://img.shields.io/badge/CrewAI-5_agents-0B3D2E)
 ![Tests](https://img.shields.io/badge/tests-~98_pytest-2E7D32)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
@@ -146,7 +146,7 @@ Germany has **15,232 tax advisory firms** and **89,549 individual members** of t
 
 ## ✅ Measured, not promised
 
-These results come from running the real Claude agents on the four fictional demo companies and six sample tax updates, where the right answer for each client × update pair was labelled by hand beforehand.
+These results come from running the real LLM agents on the four fictional demo companies and six sample tax updates, where the right answer for each client × update pair was labelled by hand beforehand.
 
 | Metric | Result |
 |---|---|
@@ -192,12 +192,12 @@ BMF / BFH feed ─► Regulatory Analyst ─► structured criteria ────
 
 | # | Agent | Model | What it does |
 |---|---|---|---|
-| 1 | **Profiler** | Claude Sonnet | Reads each data room and builds a tax profile. Every fact cites its document and page. |
-| 2 | **Regulatory Analyst** | Claude Haiku | Turns each BMF letter or BFH ruling into structured criteria: who is affected, and when. |
+| 1 | **Profiler** | LLM (large model) | Reads each data room and builds a tax profile. Every fact cites its document and page. |
+| 2 | **Regulatory Analyst** | LLM (fast model) | Turns each BMF letter or BFH ruling into structured criteria: who is affected, and when. |
 | 3 | **Pre-filter** | no AI, free | Drops client × rule pairs with nothing in common, before any token is spent. |
-| 4 | **Impact Matcher** | Claude Sonnet | Scores each remaining pair from 0 to 100 and quotes the evidence. **Then the chain stops for the advisor.** |
-| 5 | **Impact Explainer** | Claude Sonnet | Writes an impact memo for each alert the advisor accepted. |
-| 6 | **Outreach Writer** | Claude Sonnet | Drafts one email per client, combining all its accepted alerts. The advisor can add remarks and get a rewrite. |
+| 4 | **Impact Matcher** | LLM (large model) | Scores each remaining pair from 0 to 100 and quotes the evidence. **Then the chain stops for the advisor.** |
+| 5 | **Impact Explainer** | LLM (large model) | Writes an impact memo for each alert the advisor accepted. |
+| 6 | **Outreach Writer** | LLM (large model) | Drafts one email per client, combining all its accepted alerts. The advisor can add remarks and get a rewrite. |
 
 **Built to be trusted**
 
@@ -207,7 +207,7 @@ BMF / BFH feed ─► Regulatory Analyst ─► structured criteria ────
 - 💸 **Cost control:** free pre-filter, cheaper model for structuring, a monthly AI budget checked before every call, automatic retries of temporary errors.
 - 🗓️ **Automation:** a weekly check reads the BFH feeds automatically. The BMF site is protected by a CAPTCHA, which TaxPulse **never bypasses**: the advisor passes it and clicks **Send to TaxPulse**.
 
-**Stack:** Python 3.13 · FastAPI · SQLModel/SQLite · CrewAI · Claude · React 19 · TypeScript · Vite · Tailwind v4 · Docker · Render
+**Stack:** Python 3.13 · FastAPI · SQLModel/SQLite · CrewAI · LLM · React 19 · TypeScript · Vite · Tailwind v4 · Docker · Render
 
 ---
 
@@ -229,7 +229,7 @@ cp .env.example .env
 (cd frontend && npm run dev)
 ```
 
-**Agents:** add your Anthropic API key to `.env` (`ANTHROPIC_API_KEY=...`), restart, open a client and click **Build profile**.
+**Agents:** add your LLM API key to `.env` (`ANTHROPIC_API_KEY=...`), restart, open a client and click **Build profile**.
 
 **Evaluate the Matcher** against the labelled demo answers: `cd backend && .venv/Scripts/python -m app.evaluation` (or see the Alerts page).
 
@@ -237,7 +237,7 @@ API documentation: http://localhost:8000/docs · Tests: `test.bat` or `cd backen
 
 ## 🌐 Public demo
 
-The hosted demo runs the same app in **replay mode** (`DEMO_MODE=true`): the agents answer from `data/demo/replay.json`, results the real Claude agents produced on the fictional demo data, so the public site needs no API key and costs nothing. Uploads, settings and source fetching are switched off there, and the shared demo starts fresh after 45 quiet minutes or with "Start the demo over". The first visit may take a minute to wake the free server.
+The hosted demo runs the same app in **replay mode** (`DEMO_MODE=true`): the agents answer from `data/demo/replay.json`, results the real LLM agents produced on the fictional demo data, so the public site needs no API key and costs nothing. Uploads, settings and source fetching are switched off there, and the shared demo starts fresh after 45 quiet minutes or with "Start the demo over". The first visit may take a minute to wake the free server.
 
 - **Record:** run the agents locally on the demo data, accept the demo alerts, draft the emails, then `cd backend && python -m app.replay export ../data/taxpulse.db`.
 - **Deploy:** the `Dockerfile` builds one container (API plus built frontend). `render.yaml` deploys it on Render's free plan: New, Blueprint, pick this repository.
